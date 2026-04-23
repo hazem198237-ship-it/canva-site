@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Canva Manager</title>
+    <style>
+        body { font-family: Arial; background: #f2f2f2; padding: 20px; }
+        input, button { padding: 10px; margin: 5px; }
+        table { width: 100%; background: white; border-collapse: collapse; margin-top: 20px; }
+        th, td { padding: 10px; border: 1px solid #ddd; text-align: center; }
+        th { background: #2196F3; color: white; }
+        .notify { background: #fff3cd; padding: 10px; margin-bottom: 10px; }
+        a.button {
+            padding: 8px 12px;
+            background: green;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+<body>
+
+<h2>إضافة عميل</h2>
+
+<form action="/add?pass=123456" method="post">
+    <input type="email" name="email" placeholder="Email" required>
+    <input type="text" name="phone" placeholder="+201234567890" required>
+    <input type="date" name="expiry" required>
+    <button type="submit">إضافة</button>
+</form>
+
+<h2>📢 العملاء المطلوب إرسال لهم اليوم</h2>
+
+{% for item in notifications %}
+<div class="notify">
+    📧 {{ item[0][1] }} |
+    📱 {{ item[0][2] }} |
+    📅 {{ item[0][3] }} |
+    🔔 {{ item[1] }}
+    <br><br>
+    <a class="button" href="{{ item[2] }}" target="_blank">📩 إرسال واتساب</a>
+</div>
+{% else %}
+<p>لا يوجد إشعارات اليوم 👍</p>
+{% endfor %}
+
+<h2>📋 كل العملاء</h2>
+
+<table>
+<tr>
+    <th>Email</th>
+    <th>Phone</th>
+    <th>Expiry</th>
+    <th>حذف</th>
+</tr>
+
+{% for user in users %}
+<tr>
+    <td>{{ user[1] }}</td>
+    <td>{{ user[2] }}</td>
+    <td>{{ user[3] }}</td>
+    <td>
+        <a href="/delete/{{ user[0] }}?pass=123456">❌</a>
+    </td>
+</tr>
+{% endfor %}
+
+</table>
+
+</body>
+</html>
